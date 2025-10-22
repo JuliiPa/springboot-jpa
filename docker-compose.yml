@@ -1,0 +1,26 @@
+version: '3.9'
+ 
+services:
+
+  db:
+
+    image: mysql:9.4.0
+
+    container_name: tareas-db
+
+    restart: always
+
+    environment:
+      MYSQL_DATABASE: tareas
+      MYSQL_USER: tareas
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: secret
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - db_data:/var/lib/mysql
+ 
+volumes:
+  db_data:
